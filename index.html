@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web GIS Jepara - Visualisasi Kepadatan Penduduk</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>🗺️ Web GIS Jepara</h1>
+                <p>Visualisasi Kepadatan Penduduk</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Desa</span>
+                    <span class="stat-value" id="totalVillages">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total Penduduk</span>
+                    <span class="stat-value" id="totalPopulation">-</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h2>📊 Statistik</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👨</div>
+                        <div class="stat-info">
+                            <span class="stat-title">Laki-laki</span>
+                            <span class="stat-number" id="totalMale">-</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👩</div>
+                        <div class="stat-info">
+                            <span class="stat-title">Perempuan</span>
+                            <span class="stat-number" id="totalFemale">-</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📍</div>
+                        <div class="stat-info">
+                            <span class="stat-title">Kecamatan</span>
+                            <span class="stat-number" id="totalDistricts">-</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📏</div>
+                        <div class="stat-info">
+                            <span class="stat-title">Total Luas</span>
+                            <span class="stat-number" id="totalArea">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2>🔍 Filter Kecamatan</h2>
+                <select id="districtFilter" class="filter-select">
+                    <option value="all">Semua Kecamatan</option>
+                </select>
+            </div>
+
+            <div class="sidebar-section">
+                <h2>🎨 Legenda Kepadatan</h2>
+                <div class="legend" id="legend"></div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2>📈 Top 5 Desa Terpadat</h2>
+                <div class="top-list" id="topVillages"></div>
+            </div>
+        </aside>
+
+        <!-- Map Container -->
+        <main class="map-container">
+            <div id="map"></div>
+            
+            <!-- Info Panel -->
+            <div class="info-panel" id="infoPanel">
+                <h3>ℹ️ Informasi Desa</h3>
+                <p>Klik pada peta untuk melihat informasi detail</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
